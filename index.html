@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon-Grid 3D // Cyberpunk Raycaster</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;800;900&family=Share+Tech+Mono&family=Rajdhani:wght@500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="bg-grid"></div>
+    <div class="bg-scanline"></div>
+
+    <div class="game-container">
+        <!-- Header Console Panel -->
+        <header class="terminal-header">
+            <div class="console-title">
+                <i class="fa-solid fa-bolt title-icon"></i>
+                <span>NEON-GRID // VR ENGINE v1.0</span>
+            </div>
+            <div class="console-status">
+                <span class="status-indicator online"></span>
+                <span>SYS_ACTIVE</span>
+            </div>
+        </header>
+
+        <div class="main-layout">
+            <!-- Left Panel: Instructions & Status -->
+            <section class="side-panel left-panel">
+                <div class="panel-card">
+                    <h3><i class="fa-solid fa-gamepad"></i> DECK CONTROLS</h3>
+                    <ul class="control-list">
+                        <li><span class="key">W</span><span class="key">A</span><span class="key">S</span><span class="key">D</span> Move Deck</li>
+                        <li><span class="key"><i class="fa-solid fa-mouse"></i> Mouse</span> Look Around</li>
+                        <li><span class="key">Click</span> Fire Laser Blaster</li>
+                        <li><span class="key">Q</span> / <span class="key">E</span> Rotate Camera</li>
+                        <li><span class="key">Esc</span> Unlock Mouse</li>
+                    </ul>
+                </div>
+
+                <div class="panel-card radar-card">
+                    <h3><i class="fa-solid fa-circle-radiation"></i> TACTICAL RADAR</h3>
+                    <div class="radar-container">
+                        <!-- Minimap rendered here -->
+                        <canvas id="minimapCanvas" width="150" height="150"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Center Panel: The Game Screen -->
+            <section class="game-screen-wrapper">
+                <!-- Start Splash Overlay -->
+                <div class="screen-overlay" id="startOverlay">
+                    <div class="overlay-content">
+                        <h2>NEON-GRID 3D</h2>
+                        <p class="subtitle">CYBERNETIC COGNITIVE SIMULATOR</p>
+                        <div class="warning-text">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                            <span>AUDIO INTERFACE REQUIRES MANUAL INITIALIZATION</span>
+                        </div>
+                        <button class="initialize-btn" id="startBtn">
+                            INITIALIZE SYSTEM
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Game Canvas -->
+                <div class="canvas-holder">
+                    <canvas id="gameCanvas" width="640" height="480"></canvas>
+                </div>
+            </section>
+
+            <!-- Right Panel: Mission Stats -->
+            <section class="side-panel right-panel">
+                <div class="panel-card stats-card">
+                    <h3><i class="fa-solid fa-bullseye"></i> SESSION PROFILE</h3>
+                    <div class="stat-row">
+                        <span class="stat-label">GRID SCORE:</span>
+                        <span class="stat-value neon-blue-text" id="scoreVal">0000</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">THREATS CLS:</span>
+                        <span class="stat-value neon-pink-text" id="killsVal">0 / 4</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">GRID VECTOR:</span>
+                        <span class="stat-value neon-gold-text">SEC-09</span>
+                    </div>
+                </div>
+
+                <div class="panel-card log-card">
+                    <h3><i class="fa-solid fa-microchip"></i> SYSTEM LOGS</h3>
+                    <div class="sys-logs" id="sysLogs">
+                        <div class="log-line">SYSTEM STATUS: NOMINAL</div>
+                        <div class="log-line">LOADING SIMULATOR GRAPHICS...</div>
+                        <div class="log-line">INITIALIZE AUDIO TO SYNC DECK CORES.</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Footer HUD dashboard overlay -->
+        <footer class="hud-footer">
+            <div class="hud-meter">
+                <span class="meter-label">INTEGRITY (HP)</span>
+                <div class="meter-bar-wrapper">
+                    <div class="meter-bar hp-bar" id="hpBar" style="width: 100%;"></div>
+                </div>
+                <span class="meter-value" id="hpText">100%</span>
+            </div>
+
+            <div class="hud-meter">
+                <span class="meter-label">DEFLECTOR (SHIELD)</span>
+                <div class="meter-bar-wrapper">
+                    <div class="meter-bar shield-bar" id="shieldBar" style="width: 100%;"></div>
+                </div>
+                <span class="meter-value" id="shieldText">100%</span>
+            </div>
+
+            <div class="hud-meter">
+                <span class="meter-label">BLASTER CORES</span>
+                <div class="meter-bar-wrapper">
+                    <div class="meter-bar ammo-bar" id="ammoBar" style="width: 100%;"></div>
+                </div>
+                <span class="meter-value" id="ammoText">100%</span>
+            </div>
+        </footer>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
